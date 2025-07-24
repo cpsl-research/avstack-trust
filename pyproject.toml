@@ -1,41 +1,63 @@
-[tool.poetry]
-name = "lib-avstack-trust"
+[project]
+name = "avstack-trust"
 version = "0.1.0-alpha.1"
 description = "Prototyping estimators for multi-agent trust modeling"
-authors = ["Spencer Hallyburton <spencer.hallyburton@duke.edu>"]
+authors = [{ name = "Spencer Hallyburton", email = "spencer.hallyburton@duke.edu" }]
+requires-python = ">=3.10,<3.11"
 readme = "README.md"
 license = "MIT"
-repository = "https://github.com/cpsl-research/multi-agent-trust-kalman"
-keywords = ["security", "autonomy", "kalman filter", "trust"]
+keywords = [
+    "security",
+    "autonomy",
+    "kalman filter",
+    "trust",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
 ]
-packages = [{include = "avtrust"}]
+dependencies = [
+    "pymc~=5.10.4",
+    "PyQt5==5.15.2",
+    "matplotlib-label-lines~=0.7.0",
+    "matplotlib>=3.9.0,<4",
+    "avstack-core",
+]
 
-[tool.poetry.dependencies]
-python = "~3.10"
-pymc = "~5.10.4"
-PyQt5 = "=5.15.2"
-matplotlib-label-lines = "~0.7.0"
-matplotlib = "^3.9.0"
+[project.urls]
+Repository = "https://github.com/cpsl-research/multi-agent-trust-kalman"
 
-# avstack dependencies
-lib-avstack-core = {path="../lib-avstack-core", develop=true}
+[dependency-groups]
+test = [
+    "pytest>=7,<8",
+    "pytest-cov>=4,<5",
+    "bandit~=1.7",
+    "black~=22.12.0",
+    "mypy>=0,<1",
+    "isort~=5.11",
+    "flake8~=5.0",
+    "autoflake>=1,<2",
+]
+dev = ["ipykernel>=6.28.0,<7"]
 
-[tool.poetry.group.test.dependencies]
-pytest = "^7"
-pytest-cov = "^4"
-bandit = "^1.7"
-black = "~22.12.0"
-mypy = "^0"
-isort = "^5.11"
-flake8 = "^5.0"
-autoflake = "^1"
+[tool.uv]
+default-groups = [
+    "test",
+    "dev",
+]
 
+[tool.uv.sources]
+avstack-core = { path = "../avstack-core", editable = true }
 
-[tool.poetry.group.dev.dependencies]
-ipykernel = "^6.28.0"
+[tool.hatch.build.targets.sdist]
+include = ["avtrust"]
+
+[tool.hatch.build.targets.wheel]
+include = ["avtrust"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 minversion = "6.0"
@@ -44,9 +66,3 @@ testpaths = [
     "tests",
     "integration",
 ]
-
-[build-system]
-requires = [
-    "poetry-core",
-]
-build-backend = "poetry.core.masonry.api"
