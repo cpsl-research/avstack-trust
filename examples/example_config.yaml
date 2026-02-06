@@ -1,0 +1,26 @@
+
+trust_estimator:
+  type: "CentralizedTrustEstimator"
+  measurement:
+    type: "ViewBasedPsm"
+    max_range: 70.0
+    assign_radius: 3.0
+    min_age_threshold: 2
+    distance_weight_threshold: 60.0
+    distance_weight: 0.50
+    n_frames_viewable_bias: 3
+    n_frames_viewable_scaling: 3
+    n_frames_viewable_range_cut: 30
+    verbose: False
+  updater:
+    type: "TrustUpdater"
+    trust_threshold: 0.5
+    trust_decay: 0.99
+    trust_min: 0.01
+    trust_max: 1.0
+    trust_init: 0.5
+    trust_update_frequency: 1
+    trust_update_frequency_min: 1
+    trust_update_frequency_max: 10
+    trust_update_frequency_decay: 0.99
+    trust_update_frequency_min_decay: 0.99

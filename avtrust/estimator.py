@@ -72,39 +72,3 @@ class CentralizedTrustEstimator(TrustEstimator):
         trust_tracks = self.updater.update_track_trust(psms_tracks)
 
         return trust_agents, trust_tracks, psms_agents, psms_tracks
-
-
-# @AVTRUST.register_module()
-# class DistributedTrustEstimator(TrustEstimator):
-#     def __call__(
-#         self,
-#         position_ego: "Position",
-#         fov_ego: "Shape",
-#         tracks_ego: "DataContainer",
-#         id_agent_received: int,
-#         position_received: "Position",
-#         tracks_received: "DataContainer",
-#         fov_received: "Shape",
-#     ) -> Tuple["TrustArray", "TrustArray", "PsmArray", "PsmArray"]:
-#         """Handles one at a time trust updating vs ego data"""
-
-#         # Init new distributions if needed
-#         timestamp = tracks_ego.timestamp
-#         self.updater.init_new_agents(timestamp, [id_agent_received])
-#         self.updater.init_new_tracks(timestamp, [track.ID for track in tracks_ego])
-
-#         # Generate PSM measurements
-#         psms_agents, psms_tracks = self.measurement(
-#             position_agents=position_agents,
-#             fov_agents=fov_agents,
-#             tracks_agents=tracks_agents,
-#             tracks_cc=tracks_cc,
-#             trust_agents=self.updater.trust_agents,
-#             trust_tracks=self.updater.trust_tracks,
-#         )
-
-#         # Update trust with measurements
-#         trust_agents = self.updater.update_agent_trust(psms_agents)
-#         trust_tracks = self.updater.update_track_trust(psms_tracks)
-
-#         return trust_agents, trust_tracks, psms_agents, psms_tracks

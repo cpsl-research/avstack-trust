@@ -47,7 +47,7 @@ default-groups = [
 ]
 
 [tool.uv.sources]
-avstack-core = { path = "../avstack-core", editable = true }
+avstack-core = { path = "./submodules/avstack-core", editable = true }
 
 [tool.hatch.build.targets.sdist]
 include = ["avtrust"]
